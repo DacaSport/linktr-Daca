@@ -8,14 +8,13 @@
   font: 550 100%/1.3 Manrope, Arial, sans-serif;
   --label: "Barlow Condensed", "Arial Narrow", sans-serif;
   --ease: cubic-bezier(.23, 1, .32, 1);
-  --accent: #ff3043;
-  --highlight: #ff7781;
-  --haze: #e50b243d;
-  --glass: rgb(17 15 20 / 72%);
-  --gap: clamp(10px, 1.35svh, 15px);
-  --row: clamp(56px, 7.35svh, 76px);
+  --accent: #ff3548;
+  --haze: #e50b241e;
+  --glass: rgb(18 17 21 / 82%);
+  --gap: clamp(12px, 1.65svh, 16px);
+  --row: clamp(54px, 7svh, 72px);
   --inset: 23px;
-  --icon: 27px;
+  --icon: 25px;
   --avatar: clamp(86px, 11.5svh, 114px);
   --strip: 44px;
 }
@@ -49,6 +48,7 @@ body::before {
     radial-gradient(ellipse at 50% 44%, #090509a6, transparent 75%),
     url("assets/pista.webp") center / 100% 100% no-repeat;
 }
+.sport::before { opacity: .77; filter: saturate(.7) }
 .news::before {
   background:
     linear-gradient(#01061930, transparent 45%, #010416e6),
@@ -108,8 +108,9 @@ header { position: relative }
   min-width: 44px;
   min-height: 44px;
   border-radius: 24px;
-  border: 1px solid #ffffff36;
-  background-color: #ffffff0e;
+  border: 1px solid #ffffff21;
+  background-color: #ffffff08;
+  color: #ebe7e9;
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
@@ -117,16 +118,15 @@ header { position: relative }
 .qr { left: 0 }
 .back { left: 0 }
 .news header .control { gap: 7px; width: 124px; font-size: .875rem }
-.control svg { width: 20px; height: 20px }
+.control svg { width: 19px; height: 19px }
 .avatar {
   position: relative;
   margin: 0 auto;
   width: var(--avatar);
-  aspect-ratio: 1;
-  padding: 7px;
+  height: var(--avatar);
   border-radius: 50%;
-  background: linear-gradient(145deg, #282126, #0a0508 60%);
-  box-shadow: 0 0 64px var(--haze), 0 8px 22px #0008, inset 0 0 0 1px #fff6;
+  background: #10090e;
+  box-shadow: 0 0 38px var(--haze);
   transition: transform 300ms var(--ease);
   overflow: hidden;
 }
@@ -135,31 +135,23 @@ header { position: relative }
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: conic-gradient(from -38deg, #fff, #ff7380 6%, #ff233a 16%, #6a0e27 32%,
-    #ffc3c5 45%, #fff 50%, #fa334c 59%, #640714 76%, #ff3548 92%, white);
-  mask-image: radial-gradient(closest-side, transparent calc(100% - 3px), black calc(100% - 2px));
+  background: conic-gradient(from -38deg, #ffa0a7, #fb243a 18%, #793241 40%, #fc6972 65%, #a21026 83%, #ffa0a7);
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 2px), black calc(100% - 1px));
 }
 .news .avatar { background: #080f22 }
 .news .avatar::before {
   background: conic-gradient(from -50deg, #fff, #ff3645 15%, #43102b 28%, #ffecee 42%, #398aff 62%, #142f72 77%, #83d2ff 92%, white);
 }
 .avatar img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  outline: 1px solid #fffc;
-  outline-offset: 1px;
-}
-.avatar::after {
-  content: "";
+  /* Tamaño explícito para que WebKit no incluya el espacio del aro en la altura. */
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(120deg, transparent 31%, #fff5 47%, transparent 56%);
-  transform: translateX(-100%);
-  pointer-events: none;
+  inset: 5px;
+  display: block;
+  width: calc(var(--avatar) - 10px);
+  height: calc(var(--avatar) - 10px);
+  border-radius: 50%;
+  object-fit: contain;
+  object-position: center;
 }
 h1 {
   margin-top: clamp(15px, 2svh, 23px);
@@ -178,7 +170,7 @@ h1 span:last-child { color: var(--accent) }
 header p {
   margin-top: 8px;
   font-size: clamp(.94rem, 2svh, 1.125rem);
-  color: #fffafb;
+  color: #e1dce0;
 }
 
 /* Enlaces y portada */
@@ -199,12 +191,15 @@ header p {
   font: 700 1.39rem/1.07 var(--label);
   letter-spacing: .015em;
   text-transform: uppercase;
-  background: linear-gradient(115deg, #ffffff12, #ffffff02 65%, #ffffff07), var(--glass);
-  border: 1px solid #ffffff33;
-  border-top-color: #ffffff4d;
-  box-shadow: inset 0 1px #ffffff09, 0 5px 16px #0003;
-  -webkit-backdrop-filter: blur(18px) saturate(115%);
-  backdrop-filter: blur(18px) saturate(115%);
+  background: linear-gradient(115deg, #ffffff09, transparent 85%), var(--glass);
+  border: 1px solid #ffffff24;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.sport .tile:not(.catalog) {
+  font: 700 1.075rem/1.24 Manrope, Arial, sans-serif;
+  letter-spacing: -.015em;
+  text-transform: none;
 }
 .tile small {
   display: block;
@@ -223,17 +218,16 @@ header p {
 .news .tile, .cover { --tint: #80c7ff }
 .icon, .brand-icon { transition: transform 240ms var(--ease), color 200ms }
 .arrow {
-  width: 21px;
-  height: 21px;
+  width: 19px;
+  height: 19px;
   margin-left: auto;
   transition: transform 200ms var(--ease);
 }
+.tile:not(.catalog) .arrow { color: #d5d0d4 }
 .catalog {
-  font-size: 1.53rem;
-  background: linear-gradient(113deg, #ff3342, transparent 85%), #d0001d;
-  border-color: #ff717d;
-  border-bottom-color: #ff3e50;
-  box-shadow: inset 0 1px #ffffff24, 0 6px 26px #d500232f;
+  font-size: 1.4rem;
+  background: linear-gradient(113deg, #ec2435, transparent 85%), #cc0b22;
+  border-color: #fc5362;
 }
 .catalog::before, .catalog::after {
   content: "";
@@ -246,7 +240,7 @@ header p {
   right: 64px;
   width: 92px;
   transform: skewX(-24deg);
-  background: repeating-linear-gradient(90deg, #ffffff19 0 21px, transparent 21px 30px);
+  background: repeating-linear-gradient(90deg, #ffffff10 0 21px, transparent 21px 30px);
   mask-image: linear-gradient(90deg, #0002, #000);
 }
 .catalog::after {
@@ -261,13 +255,13 @@ header p {
   min-height: calc(var(--row) + 4px);
   isolation: isolate;
   background: #071833;
-  border-color: #c0cfee59;
+  border-color: #c0cfee38;
 }
 .cover::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, #440e20f5 0%, #140f22ed 29%, #07162b9c 70%, #09285a29), url("assets/portada.webp") center 49% / cover;
+  background: linear-gradient(105deg, #211522fa 0%, #111221ee 29%, #07162bbb 70%, #09204573), url("assets/portada.webp") center 49% / cover;
   z-index: -1;
   transition: transform 400ms var(--ease);
 }
@@ -301,18 +295,15 @@ header p {
   align-items: center;
   justify-content: center;
 }
-.social { gap: 10px; margin-top: clamp(14px, 2.2svh, 26px) }
+.social { gap: 4px; margin-top: clamp(14px, 2.2svh, 26px) }
 .social a {
   gap: 9px;
   padding: 0 18px;
-  border: 1px solid #ffffff35;
-  background: #121015a8;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  color: #eee9ed;
   min-height: 44px;
   border-radius: 24px;
   font-size: .923rem;
-  font-weight: 720;
+  font-weight: 650;
 }
 .social svg { width: 20px; height: 20px }
 .ig { --tint: #ff94c2 }
@@ -320,17 +311,17 @@ header p {
 footer {
   margin-top: clamp(14px, 2.2svh, 28px);
   font-size: .8125rem;
-  color: #dbd6da;
+  color: #bcb8c0;
   text-wrap: balance;
 }
 .news footer { margin-top: 44px; color: #d1d9ed }
 footer a { margin: 0 auto; gap: 5px; min-height: 44px; width: fit-content }
-.credit { color: #d4cfd3; gap: 7px; font-weight: 530 }
+.credit { color: #bcb9c2; gap: 7px; font-weight: 530 }
 .credit strong {
   display: inline-flex;
   align-items: center;
   color: #fafbff;
-  font: 700 1.03rem/1 "Space Grotesk", Manrope, sans-serif;
+  font: 700 .95rem/1 "Space Grotesk", Manrope, sans-serif;
   letter-spacing: -.04em;
 }
 .credit span { color: #8cdbff; margin-left: .22em }
@@ -369,6 +360,7 @@ dialog a { background-color: #ffffff14; font-size: .925rem }
 /* Teléfonos y pantallas bajas */
 @media (max-aspect-ratio: 1/1) {
   .sport::before {
+    opacity: .58;
     mask-image: linear-gradient(transparent 8%, black 26%);
     background-size: 100% 100%, 100% 100%, 113% 92%;
     background-position: center, center, center bottom;
@@ -381,26 +373,27 @@ dialog a { background-color: #ffffff14; font-size: .925rem }
 @media (max-width: 560px) {
   :root {
     --inset: clamp(14px, 4.6vw, 22px);
-    --icon: clamp(22px, 6.2vw, 26px);
-    --gap: clamp(10px, 1.3svh, 13px);
-    --avatar: clamp(86px, 12svh, 108px);
+    --icon: clamp(20px, 5.6vw, 24px);
+    --gap: clamp(12px, 1.6svh, 15px);
+    --avatar: clamp(88px, 11.5svh, 104px);
   }
-  .page { width: min(92%, 100% - 32px) }
+  .page { width: min(90%, 100% - 32px) }
   .tile { gap: 3.5vw; font-size: clamp(.99rem, 4.95vw, 1.34rem); border-radius: 15px }
-  .catalog { font-size: clamp(1.2rem, 5.45vw, 1.44rem) }
+  .catalog { font-size: clamp(1.17rem, 5vw, 1.32rem) }
+  .sport .tile:not(.catalog) { font-size: clamp(.865rem, 3.96vw, 1.045rem) }
   .sales .tile { padding-inline: 3.2vw; gap: 2.3vw }
-  .sales .tile small { font-size: clamp(.68rem, 3.36vw, .8125rem) }
+  .sales .tile small { display: none }
   .sales .arrow { width: 16px; height: 16px }
   .arrow { width: 18px; height: 18px }
   .cover {
-    --badge: 37px;
+    --badge: 33px;
     gap: max(10px, 3.5vw - (var(--badge) - var(--icon)) / 2);
   }
   .news header .control { width: 101px; gap: 5px; font-size: .8125rem }
   .news header .control svg { width: 17px; height: 17px }
   .news .tile { font-size: 1.35rem; min-height: 82px }
   .news .tile small { font-size: .87rem }
-  footer { font-size: clamp(.7rem, 3.36vw, .8125rem) }
+  footer { font-size: clamp(.7rem, 3.08vw, .79rem) }
   .social a { padding-inline: clamp(9px, 3.9vw, 16px); font-size: .88rem; gap: 7px }
 }
 @media (max-width: 480px) {
@@ -419,14 +412,14 @@ dialog a { background-color: #ffffff14; font-size: .925rem }
   .tile { overflow-wrap: anywhere }
 }
 @media (max-height: 760px) {
-  :root { --avatar: 78px; --row: 55px; --gap: 9px }
+  :root { --avatar: 84px; --row: 53px; --gap: 12px }
   .page, .sport .page { padding-top: 18px; padding-bottom: env(safe-area-inset-bottom) }
-  h1 { margin-top: 11px; font-size: 46px }
-  header p { margin-top: 5px; font-size: .92rem }
-  .links { margin-top: 18px }
+  h1 { margin-top: 14px; font-size: 45px }
+  header p { margin-top: 6px; font-size: .92rem }
+  .links { margin-top: 22px }
   .social { margin-top: 12px }
   footer { margin-top: 12px }
-  .news .avatar { width: 88px }
+  .news .avatar { --avatar: 88px }
   .news .links { margin-top: 24px }
 }
 @media (orientation: landscape) and (max-height: 520px) {
@@ -461,9 +454,10 @@ dialog a { background-color: #ffffff14; font-size: .925rem }
   .links > :nth-child(4) { animation-delay: 240ms }
   .links > :nth-child(5) { animation-delay: 300ms }
   .social, footer { animation-delay: 360ms }
-  .avatar::before { animation: rotate-light 10s linear infinite }
-  .avatar::after { animation: gleam 8s 800ms linear infinite }
-  .catalog::after { animation: gleam 9s 500ms linear infinite }
+  .catalog::after { animation: gleam 1.35s 500ms linear }
+  @media (min-width: 761px) {
+    .avatar::before { animation: rotate-light 18s linear infinite }
+  }
   a:active, button:active { transform: scale(.97) }
   @media (hover: hover) and (pointer: fine) {
     .tile:hover, .control:hover { transform: translateY(-3px) }
@@ -483,8 +477,8 @@ dialog a { background-color: #ffffff14; font-size: .925rem }
   display: flex;
   align-items: center;
   padding-top: env(safe-area-inset-top, 0px);
-  background: linear-gradient(104deg,#b8091e,#db0c27 40%,#bc041c);
-  box-shadow: inset 0 -1px #ff839469;
+  background: linear-gradient(104deg,#310e16,#49121c 45%,#2b0c13);
+  box-shadow: inset 0 -1px #ffffff18;
 }
 .ticker {
   display: flex;
@@ -517,9 +511,10 @@ dialog a { background-color: #ffffff14; font-size: .925rem }
   height: 13px;
   background: repeating-linear-gradient(to right, #fffc 0 3px, transparent 3px 5px);
   transform: skewX(-19deg);
-  opacity: .7;
+  opacity: .36;
 }
 .ribbon a svg {
+  color: #ff858e;
   margin-left: 18px;
   width: 21px;
   height: 21px;
@@ -531,8 +526,8 @@ dialog a { background-color: #ffffff14; font-size: .925rem }
   flex: 0 0 48px;
   height: var(--strip);
   color: white;
-  background: #69001470;
-  border-left: 1px solid #ffffff42;
+  background: #0002;
+  border-left: 1px solid #ffffff21;
 }
 .playback svg { width: 18px; height: 18px }
 .promos :focus-visible { outline-offset: -4px }
@@ -540,7 +535,7 @@ dialog a { background-color: #ffffff14; font-size: .925rem }
 @keyframes feed { to { transform: translateX(-100%) } }
 @keyframes gleam {
   0% { transform: translateX(-100%) }
-  16%, 100% { transform: translateX(100%) }
+  100% { transform: translateX(100%) }
 }
 .ticker .ribbon[aria-hidden] { display: none }
 .ribbon:first-child { margin-inline: auto }
@@ -559,16 +554,19 @@ dialog a { background-color: #ffffff14; font-size: .925rem }
   }
 }
 @media (max-width: 560px) {
-  .ribbon a { font-size: .925rem; letter-spacing: .035em; gap: 8px }
+  .ribbon a { font-size: .865rem; letter-spacing: .035em; gap: 8px }
   .ribbon a svg { width: 19px; height: 19px }
   .ribbon a::after { margin-inline: 15px }
 }
 @media (max-height: 810px) {
-  .sport .page { padding-top: 16px; padding-bottom: env(safe-area-inset-bottom, 0px) }
-  .sport .social { margin-top: 12px }
-  .sport footer { margin-top: 11px }
+  .sport .page { padding-top: 22px; padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)) }
+  .sport .social { margin-top: 14px }
+  .sport footer { margin-top: 16px }
 }
 @media (max-height: 680px) {
+  .sport .page { padding-top: 16px }
+  .sport .links { margin-top: 18px }
+  .sport { --gap: 11px }
   .sport .tile { min-height: 52px; padding-block: 7px }
   .sport footer { margin-top: 14px }
 }
@@ -631,7 +629,7 @@ dialog a { background-color: #ffffff14; font-size: .925rem }
     .sales .tile:hover .glint { opacity: .12 }
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (max-width: 760px) {
   .atmosphere { display: none }
 }
 .paused .avatar::before, .paused .avatar::after, .paused .catalog::after, .paused .atmosphere::before, .paused .atmosphere i, .paused .ticker .ribbon { animation-play-state: paused !important }
